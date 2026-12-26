@@ -1,0 +1,70 @@
+FFFFF.FF.FF.......                                                       [100%]
+=================================== FAILURES ===================================
+________________________ test_language_name[my-Burmese] ________________________
+tests/test_language_hints.py:25: in test_language_name
+    assert language_name(locale) == expected
+E   AssertionError: assert 'my' == 'Burmese'
+E     
+E     - Burmese
+E     + my
+______________________ test_language_name[my-MM-Burmese] _______________________
+tests/test_language_hints.py:25: in test_language_name
+    assert language_name(locale) == expected
+E   AssertionError: assert 'my' == 'Burmese'
+E     
+E     - Burmese
+E     + my
+______________________ test_language_name[MY_MM-Burmese] _______________________
+tests/test_language_hints.py:25: in test_language_name
+    assert language_name(locale) == expected
+E   AssertionError: assert 'my' == 'Burmese'
+E     
+E     - Burmese
+E     + my
+________ test_language_name[id-ID-the language with ISO 639 code 'id'] _________
+tests/test_language_hints.py:25: in test_language_name
+    assert language_name(locale) == expected
+E   assert 'id' == "the language...639 code 'id'"
+E     
+E     - the language with ISO 639 code 'id'
+E     + id
+_______ test_language_name[fil-PH-the language with ISO 639 code 'fil'] ________
+tests/test_language_hints.py:25: in test_language_name
+    assert language_name(locale) == expected
+E   assert 'fil' == "the language...39 code 'fil'"
+E     
+E     - the language with ISO 639 code 'fil'
+E     + fil
+___________________ test_voice_language_hint[my-MM-Burmese] ____________________
+tests/test_language_hints.py:38: in test_voice_language_hint
+    assert stt.prompt.startswith(f"The speaker uses {expected}.")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0x7f9414588190>('The speaker uses Burmese.')
+E    +    where <built-in method startswith of str object at 0x7f9414588190> = 'The speaker uses my. Transcribe this audio verbatim. Return only the spoken words, or an empty string if there is no speech.'.startswith
+E    +      where 'The speaker uses my. Transcribe this audio verbatim. Return only the spoken words, or an empty string if there is no speech.' = <freefall.audio.stt.GeminiTranscription object at 0x7f94145598e0>.prompt
+_____ test_voice_language_hint[id-ID-the language with ISO 639 code 'id'] ______
+tests/test_language_hints.py:38: in test_voice_language_hint
+    assert stt.prompt.startswith(f"The speaker uses {expected}.")
+E   assert False
+E    +  where False = <built-in method startswith of str object at 0x7f9414588500>("The speaker uses the language with ISO 639 code 'id'.")
+E    +    where <built-in method startswith of str object at 0x7f9414588500> = 'The speaker uses id. Transcribe this audio verbatim. Return only the spoken words, or an empty string if there is no speech.'.startswith
+E    +      where 'The speaker uses id. Transcribe this audio verbatim. Return only the spoken words, or an empty string if there is no speech.' = <freefall.audio.stt.GeminiTranscription object at 0x7f941455a060>.prompt
+__________________ test_planner_language_hint[my-MM-Burmese] ___________________
+tests/test_language_hints.py:51: in test_planner_language_hint
+    assert f"the user speaks {expected}." in planner
+E   AssertionError: assert 'the user speaks Burmese.' in 'You are Freefall, an agent that operates a macOS computer for the user by emitting short command lines. Each line is ... exactly as listed above; text you type follows the task as the user said it, and say, done and label text is in my.\n'
+____ test_planner_language_hint[id-ID-the language with ISO 639 code 'id'] _____
+tests/test_language_hints.py:51: in test_planner_language_hint
+    assert f"the user speaks {expected}." in planner
+E   assert "the user speaks the language with ISO 639 code 'id'." in 'You are Freefall, an agent that operates a macOS computer for the user by emitting short command lines. Each line is ... exactly as listed above; text you type follows the task as the user said it, and say, done and label text is in id.\n'
+=========================== short test summary info ============================
+FAILED tests/test_language_hints.py::test_language_name[my-Burmese] - Asserti...
+FAILED tests/test_language_hints.py::test_language_name[my-MM-Burmese] - Asse...
+FAILED tests/test_language_hints.py::test_language_name[MY_MM-Burmese] - Asse...
+FAILED tests/test_language_hints.py::test_language_name[id-ID-the language with ISO 639 code 'id']
+FAILED tests/test_language_hints.py::test_language_name[fil-PH-the language with ISO 639 code 'fil']
+FAILED tests/test_language_hints.py::test_voice_language_hint[my-MM-Burmese]
+FAILED tests/test_language_hints.py::test_voice_language_hint[id-ID-the language with ISO 639 code 'id']
+FAILED tests/test_language_hints.py::test_planner_language_hint[my-MM-Burmese]
+FAILED tests/test_language_hints.py::test_planner_language_hint[id-ID-the language with ISO 639 code 'id']
+9 failed, 9 passed in 0.21s
